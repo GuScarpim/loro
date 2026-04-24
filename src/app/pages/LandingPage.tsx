@@ -217,17 +217,17 @@ export function LandingPage() {
               {
                 icon: <Shield className="w-12 h-12" />,
                 title: "Dados vazando",
-                description: "Informações confidenciais sendo enviadas para IAs públicas sem controle"
+                description: "Informações confidenciais sendo enviadas para IAs públicas sem controle."
               },
               {
                 icon: <Eye className="w-12 h-12" />,
                 title: "Shadow AI",
-                description: "Uso não autorizado em toda empresa. Você não sabe quem usa ou o quê compartilha"
+                description: "Uso não autorizado em toda empresa. Você não sabe quem usa ou o quê compartilha."
               },
               {
                 icon: <Lock className="w-12 h-12" />,
                 title: "Compliance em risco",
-                description: "Impossível auditar decisões. LGPD e regulamentações sendo violadas"
+                description: "Impossível auditar decisões. LGPD e regulamentações sendo violadas."
               }
             ].map((item, index) => (
               <div
@@ -258,15 +258,6 @@ export function LandingPage() {
       {/* Comece a Explorar */}
       <section className="py-24 px-6 bg-black">
         <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2
-              className="text-3xl md:text-5xl font-bold text-white mb-4"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              Conheça o Khon.ai
-            </h2>
-          </div>
-
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
@@ -461,19 +452,19 @@ export function LandingPage() {
               {
                 step: "01",
                 title: "Centralização",
-                description: "Colaboradores acessam uma única plataforma para todas necessidades de IA",
+                description: "Colaboradores acessam uma única plataforma para todas necessidades de IA.",
                 icon: <Globe className="w-10 h-10" />
               },
               {
                 step: "02",
                 title: "Governança",
-                description: "Camada de segurança valida, filtra e protege cada interação automaticamente",
+                description: "Camada de segurança valida, filtra e protege cada interação automaticamente.",
                 icon: <Shield className="w-10 h-10" />
               },
               {
                 step: "03",
                 title: "Observabilidade",
-                description: "Analytics completo, auditoria e controle de custos em tempo real",
+                description: "Analytics completo, auditoria e controle de custos em tempo real.",
                 icon: <BarChart3 className="w-10 h-10" />
               }
             ].map((step, index) => (

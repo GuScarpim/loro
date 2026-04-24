@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <title>Comparativo visual - Landing Page Khon.ai</title>
+  <style>
+    @page { size: A4 landscape; margin: 12mm; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      color: #111827;
+      background: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .cover {
+      min-height: 170mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      page-break-after: always;
+    }
+    h1 {
+      margin: 0 0 10mm;
+      font-size: 30px;
+      color: #0b1320;
+    }
+    .meta {
+      display: grid;
+      gap: 5px;
+      font-size: 14px;
+      color: #374151;
+    }
+    .note {
+      margin-top: 12mm;
+      max-width: 210mm;
+      padding: 6mm;
+      border-left: 4px solid #00BFB3;
+      background: #f3fafa;
+      color: #1f2937;
+    }
+    .section {
+      page-break-after: always;
+    }
+    .section:last-child { page-break-after: auto; }
+    h2 {
+      margin: 0 0 4mm;
+      font-size: 20px;
+      color: #0b1320;
+    }
+    ul {
+      margin: 0 0 5mm 0;
+      padding-left: 5mm;
+      color: #374151;
+    }
+    li { margin-bottom: 1mm; }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5mm;
+      align-items: start;
+    }
+    .panel {
+      border: 1px solid #d1d5db;
+      border-radius: 4px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+    .label {
+      padding: 2.5mm 3mm;
+      background: #111827;
+      color: #ffffff;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 128mm;
+      object-fit: contain;
+      background: #000;
+    }
+    .small img { max-height: 115mm; }
+    code {
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: #eef2f7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <h1>Comparativo visual - Landing Page Khon.ai</h1>
+    <div class="meta">
+      <div><strong>Base:</strong> alteracao/alteracoes.md</div>
+      <div><strong>Antes:</strong> https://khon.ai/</div>
+      <div><strong>Depois:</strong> ambiente local</div>
+      <div><strong>Viewport das capturas:</strong> 1440x900</div>
+    </div>
+    <div class="note">
+      Este PDF consolida os trechos alterados conforme o QA: hero/CTAs, piramide de camadas, cards iniciais, LLMs, CTA central e footer.
+      Itens sem evidencia visual direta, como o title HTML e buscas por residuos, permanecem documentados no Markdown original.
+    </div>
+  </section>
+  
+    <section class="section ">
+      <h2>1. Hero, logo, texto e CTAs</h2>
+      <ul><li>Remocao do CTA Acessar Plataforma.</li><li>Hero com apenas um CTA centralizado.</li><li>Texto aprovado no QA.</li><li>Logo principal maior.</li><li>CTAs direcionados para mailto:contato@overlabs.com.</li></ul>
+      <div class="grid">
+        <div class="panel">
+          <div class="label">Antes</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/01-hero-ctas-antes.png" alt="Antes - 1. Hero, logo, texto e CTAs" />
+        </div>
+        <div class="panel">
+          <div class="label">Depois</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/01-hero-ctas-depois.png" alt="Depois - 1. Hero, logo, texto e CTAs" />
+        </div>
+      </div>
+    </section>
+    <section class="section ">
+      <h2>2. Camadas e piramide</h2>
+      <ul><li>Substituicao do visual de barras empilhadas pela piramide de camadas.</li><li>Secao da piramide posicionada antes dos cards explicativos.</li><li>Uso da cor principal #00BFB3.</li></ul>
+      <div class="grid">
+        <div class="panel">
+          <div class="label">Antes</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/02-camadas-piramide-antes.png" alt="Antes - 2. Camadas e piramide" />
+        </div>
+        <div class="panel">
+          <div class="label">Depois</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/02-camadas-piramide-depois.png" alt="Depois - 2. Camadas e piramide" />
+        </div>
+      </div>
+    </section>
+    <section class="section ">
+      <h2>3. Cards iniciais</h2>
+      <ul><li>Titulo alterado de Comece a Explorar para Conheca o Khon.ai.</li><li>Cards explicativos mantidos depois da piramide.</li><li>Cores atualizadas para a nova cor principal.</li></ul>
+      <div class="grid">
+        <div class="panel">
+          <div class="label">Antes</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/03-cards-iniciais-antes.png" alt="Antes - 3. Cards iniciais" />
+        </div>
+        <div class="panel">
+          <div class="label">Depois</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/03-cards-iniciais-depois.png" alt="Depois - 3. Cards iniciais" />
+        </div>
+      </div>
+    </section>
+    <section class="section ">
+      <h2>4. Secao de LLMs</h2>
+      <ul><li>Titulo alterado para O Khon.ai ja vem com as melhores LLMs do mercado.</li></ul>
+      <div class="grid">
+        <div class="panel">
+          <div class="label">Antes</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/04-llms-antes.png" alt="Antes - 4. Secao de LLMs" />
+        </div>
+        <div class="panel">
+          <div class="label">Depois</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/04-llms-depois.png" alt="Depois - 4. Secao de LLMs" />
+        </div>
+      </div>
+    </section>
+    <section class="section small">
+      <h2>5. CTA central</h2>
+      <ul><li>Comparativo KHON.AI vs IA Publica removido.</li><li>Inclusao do bloco centralizado O futuro do seu negocio comeca hoje.</li><li>Inclusao do subtitulo aprovado.</li><li>Inclusao do botao Tenho interesse apontando para mailto:contato@overlabs.com.</li></ul>
+      <div class="grid">
+        <div class="panel">
+          <div class="label">Antes</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/05-cta-central-antes.png" alt="Antes - 5. CTA central" />
+        </div>
+        <div class="panel">
+          <div class="label">Depois</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/05-cta-central-depois.png" alt="Depois - 5. CTA central" />
+        </div>
+      </div>
+    </section>
+    <section class="section ">
+      <h2>6. Footer</h2>
+      <ul><li>Correcao da imagem do footer.</li><li>Remocao das colunas e links sem destino real.</li><li>Remocao de links sociais com href=&quot;#&quot;.</li><li>Inclusao do logo da Overlabs centralizado e clicavel.</li><li>Email e CTAs sem referencia a contato@overlabs.com.br.</li></ul>
+      <div class="grid">
+        <div class="panel">
+          <div class="label">Antes</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/06-footer-antes.png" alt="Antes - 6. Footer" />
+        </div>
+        <div class="panel">
+          <div class="label">Depois</div>
+          <img src="file:///home/israel-meinert/git/overlabs/loro/alteracao/screenshots-comparativo/06-footer-depois.png" alt="Depois - 6. Footer" />
+        </div>
+      </div>
+    </section>
+</body>
+</html>
