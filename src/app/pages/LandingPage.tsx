@@ -1,6 +1,6 @@
 import React from "react";
 import {
-  Shield, Lock, Eye, CheckCircle2, Mail, BarChart3, Globe
+  Shield, Lock, Eye, CheckCircle2, Mail, BarChart3, Globe, X, Check
 } from "lucide-react";
 
 const CONTACT_MAILTO = "mailto:contato@overlabs.com";
@@ -563,19 +563,70 @@ export function LandingPage() {
           >
             O futuro do seu negócio começa hoje
           </h2>
-          <p
-            className="text-xl text-gray-300 mb-10 leading-relaxed"
-            style={{ fontFamily: "'DM Sans', sans-serif" }}
-          >
-            Potencialize sua produtividade explorando o melhor de cada LLM com segurança absoluta. Garanta o controle total com auditoria por usuário, dados em rede privada e bloqueios personalizados, tudo isso reduzindo custos ao centralizar múltiplos modelos em uma única plataforma.
-          </p>
-          <a
-            href={CONTACT_MAILTO}
-            className="inline-flex items-center justify-center rounded-full border-2 border-[#00BFB3] px-10 py-5 text-lg font-bold text-[#00BFB3] transition-all duration-300 hover:bg-[#00BFB3] hover:text-black"
-            style={{ fontFamily: "'Outfit', sans-serif" }}
-          >
-            Tenho interesse
-          </a>
+          <div className="grid md:grid-cols-2 gap-8">
+            {/* KHON.AI */}
+            <div className="p-8 bg-gradient-to-br from-cyan-900/20 to-cyan-950/20 border-2 border-[#00D9B4] rounded-2xl">
+              <h3
+                className="text-3xl font-bold text-[#00D9B4] mb-8 text-center"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
+                KHON.AI
+              </h3>
+              <ul className="space-y-4">
+                {[
+                  "Dados seguros e privados",
+                  "Governança configurável",
+                  "Auditoria completa",
+                  "Controle de custos",
+                  "Multi-LLM",
+                  "RAG empresarial",
+                  "Compliance LGPD",
+                  "Suporte enterprise"
+                ].map((item, index) => (
+                  <li
+                    key={index}
+                    className="flex items-center gap-3 text-white"
+                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    <Check className="w-5 h-5 text-[#00D9B4] flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* IA Pública */}
+            <div className="p-8 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl">
+              <h3
+                className="text-3xl font-bold text-gray-500 mb-8 text-center"
+                style={{ fontFamily: "'Outfit', sans-serif" }}
+              >
+                IA Pública
+              </h3>
+              <ul className="space-y-4">
+                {[
+                  "Dados vazam para servidores públicos",
+                  "Sem governança",
+                  "Impossível auditar",
+                  "Custos invisíveis",
+                  "Vendor lock-in",
+                  "Sem dados internos",
+                  "Alto risco regulatório",
+                  "Suporte genérico"
+                ].map((item, index) => (
+                  <li
+                    key={index}
+                    className="flex items-center gap-3 text-gray-500"
+                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    <X className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
         </div>
       </section>
 
