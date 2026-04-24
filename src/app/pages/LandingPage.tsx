@@ -150,7 +150,7 @@ export function LandingPage() {
             <img
               src={logoKhon}
               alt="KHON.AI"
-              className="h-24 md:h-28 w-auto max-w-full"
+              className="h-24 md:h-38 w-auto max-w-full"
             />
           </div>
 
