@@ -5,7 +5,7 @@ import {
 
 const CONTACT_MAILTO = "mailto:contato@overlabs.com";
 const PRIMARY_COLOR = "#00BFB3";
-const logoKhon = new URL("../../assets/logo_branco.png", import.meta.url).href;
+const logoKhon = new URL("../../assets/logo_Khon LP-01-02.png", import.meta.url).href;
 const logoOverlabs = new URL("../../assets/Overlabs_logo V2-05.png", import.meta.url).href;
 const logoGpt = new URL("../../assets/Logo_GPT.png", import.meta.url).href;
 const logoClaude = new URL("../../assets/Logo_Cloude.png", import.meta.url).href;
