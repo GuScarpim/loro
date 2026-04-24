@@ -1,32 +1,146 @@
 import React from "react";
 import {
-  Shield, Lock, Eye, DollarSign, Zap, Database, Bot, CheckCircle2, X,
-  ArrowRight, ExternalLink, Mail, Sparkles, Layers, Brain, Code,
-  FileText, Users, BarChart3, Settings, Globe, Cpu, Cloud,
-  Check, Minus
+  Shield, Lock, Eye, CheckCircle2, Mail, BarChart3, Globe
 } from "lucide-react";
-import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 
+const CONTACT_MAILTO = "mailto:contato@overlabs.com";
+const PRIMARY_COLOR = "#00BFB3";
 const logoKhon = new URL("../../assets/logo_branco.png", import.meta.url).href;
+const logoOverlabs = new URL("../../assets/Overlabs_logo V2-05.png", import.meta.url).href;
 const logoGpt = new URL("../../assets/Logo_GPT.png", import.meta.url).href;
 const logoClaude = new URL("../../assets/Logo_Cloude.png", import.meta.url).href;
 const logoGemini = new URL("../../assets/Logo_Gemini.png", import.meta.url).href;
 const logoLlama = new URL("../../assets/Logo_Llama.png", import.meta.url).href;
 
+const pyramidLayers = [
+  {
+    label: "Eficiência",
+    detail: "Automação",
+    side: "Interface / Agentes eficientes (Head Count)",
+    width: "w-[45%]",
+    gradient: "from-[#00BFB3] to-[#2A6E77]"
+  },
+  {
+    label: "Produtividade",
+    detail: "Ferramentas",
+    side: "Multi LLM / Tools / Busca híbrida",
+    width: "w-[62%]",
+    gradient: "from-[#00BFB3] to-[#944281]"
+  },
+  {
+    label: "Segurança",
+    detail: "Proteção de dados",
+    side: "Guardrails / Integrações externas",
+    width: "w-[79%]",
+    gradient: "from-[#00BFB3] to-[#E5906E]"
+  },
+  {
+    label: "Governança",
+    detail: "Auditoria",
+    side: "Observabilidade / Métricas / Tokens",
+    width: "w-[96%]",
+    gradient: "from-[#00BFB3] to-[#8BDA61]"
+  }
+];
+
+function PyramidSection() {
+  return (
+    <section className="py-24 px-6 bg-black relative overflow-hidden">
+      <div
+        className="absolute top-1/2 left-1/2 h-[620px] w-[620px] -translate-x-1/2 -translate-y-1/2 rounded-full blur-[200px] opacity-10"
+        style={{ backgroundColor: PRIMARY_COLOR }}
+      />
+
+      <div className="max-w-7xl mx-auto relative z-10">
+        <div className="grid lg:grid-cols-[1fr_0.9fr] gap-14 items-center">
+          <div className="relative">
+            <div className="flex flex-col items-center gap-3">
+              {pyramidLayers.map((layer) => (
+                <div key={layer.label} className="grid w-full grid-cols-[1fr] items-center gap-4 md:grid-cols-[1fr_260px]">
+                  <div
+                    className={`${layer.width} mx-auto min-h-20 bg-gradient-to-r ${layer.gradient} px-6 py-4 text-center shadow-2xl`}
+                    style={{ clipPath: "polygon(12% 0, 88% 0, 100% 100%, 0 100%)" }}
+                  >
+                    <div
+                      className="text-lg font-bold uppercase text-white"
+                      style={{ fontFamily: "'Outfit', sans-serif" }}
+                    >
+                      {layer.label}
+                    </div>
+                    <div
+                      className="text-sm font-semibold uppercase text-white/90"
+                      style={{ fontFamily: "'DM Sans', sans-serif" }}
+                    >
+                      {layer.detail}
+                    </div>
+                  </div>
+
+                  <div
+                    className="rounded-lg border border-gray-800 bg-gray-950/80 px-4 py-3 text-center text-sm text-gray-300 md:text-left"
+                    style={{ fontFamily: "'DM Sans', sans-serif" }}
+                  >
+                    {layer.side}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
+              style={{ fontFamily: "'Outfit', sans-serif" }}
+            >
+              Segurança e Sistema
+              <br />
+              <span className="text-[#00BFB3]">De camadas e resultados</span>
+            </h2>
+            <p
+              className="text-xl text-gray-400 mb-8 leading-relaxed"
+              style={{ fontFamily: "'DM Sans', sans-serif" }}
+            >
+              Arquitetura enterprise com múltiplas camadas de proteção.
+              Cada interação passa por validação, governança e auditoria antes de chegar ao usuário.
+            </p>
+            <ul className="space-y-4">
+              {[
+                "PII Masking automático detecta e protege dados sensíveis",
+                "Guardrails configuráveis por área e caso de uso",
+                "Jailbreak detection bloqueia tentativas de manipulação",
+                "Content moderation em tempo real",
+                "Logs completos com rastreabilidade total"
+              ].map((item) => (
+                <li
+                  key={item}
+                  className="flex items-start gap-3 text-gray-300"
+                  style={{ fontFamily: "'DM Sans', sans-serif" }}
+                >
+                  <CheckCircle2 className="w-5 h-5 text-[#00BFB3] flex-shrink-0 mt-1" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function LandingPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen overflow-x-hidden bg-black text-white">
       {/* Hero Section */}
       <section className="relative min-h-screen flex items-center justify-center px-6 overflow-hidden">
         {/* Gradient background with glow effect */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#00D9B4] via-[#0A1628] to-black opacity-90" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#00BFB3] via-[#0A1628] to-black opacity-90" />
 
         {/* Radial glow effect */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#00D9B4] rounded-full blur-[150px] opacity-30" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#00BFB3] rounded-full blur-[150px] opacity-30" />
 
         {/* Grid pattern */}
         <div className="absolute inset-0" style={{
-          backgroundImage: `linear-gradient(rgba(0, 217, 180, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 217, 180, 0.05) 1px, transparent 1px)`,
+          backgroundImage: `linear-gradient(rgba(0, 191, 179, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(0, 191, 179, 0.05) 1px, transparent 1px)`,
           backgroundSize: '80px 80px'
         }} />
 
@@ -36,44 +150,42 @@ export function LandingPage() {
             <img
               src={logoKhon}
               alt="KHON.AI"
-              className="h-20 w-auto"
+              className="h-24 md:h-28 w-auto max-w-full"
             />
           </div>
 
           {/* Main Headline */}
           <div className="text-center mb-12">
             <h1
-              className="text-7xl font-bold text-white mb-6 leading-tight max-w-5xl mx-auto"
+              className="mx-auto mb-6 max-w-5xl px-1 text-2xl font-bold leading-tight text-white sm:text-4xl md:text-7xl"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              Sua empresa usa IA com
+              Sua empresa usa IA
+              <span className="hidden sm:inline"> com</span>
               <br />
-              <span className="text-[#00D9B4]">segurança e compliance?</span>
+              <span className="text-[#00BFB3]">
+                <span className="sm:hidden">
+                  com segurança e
+                  <br />
+                  compliance?
+                </span>
+                <span className="hidden sm:inline">segurança e compliance?</span>
+              </span>
             </h1>
 
             <p
-              className="text-2xl text-gray-300 max-w-5xl mx-auto leading-relaxed"
+              className="mx-auto max-w-[22rem] text-base leading-relaxed text-gray-300 sm:max-w-5xl sm:text-lg md:text-2xl"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
-              O KHON.AI elimina esse perigo. Entrega IA privada, segura e governada, com foco em observabilidade e finOps. Além de oferecer acesso simultâneo aos melhores modelos do mercado.
+              O Khon.ai elimina esse perigo. Entrega IA privada, segura e com governança, com foco em observabilidade e FinOps. Além de oferecer acesso simultâneo aos melhores modelos de IA do mercado.
             </p>
           </div>
 
           {/* CTAs */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-20">
             <a
-              href="https://portal.khon.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group px-10 py-5 bg-[#00D9B4] text-black font-bold rounded-full hover:bg-[#00FFC8] transition-all duration-300 flex items-center gap-3 shadow-xl hover:shadow-2xl hover:scale-105 text-lg"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              Acessar Plataforma
-              <ArrowRight className="w-6 h-6 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <a
-              href="mailto:produtos@overlabs.com?subject=Solicitar Demonstração KHON.AI"
-              className="px-10 py-5 border-2 border-[#00D9B4] text-[#00D9B4] font-bold rounded-full hover:bg-[#00D9B4] hover:text-black transition-all duration-300 text-lg"
+              href={CONTACT_MAILTO}
+              className="px-10 py-5 border-2 border-[#00BFB3] text-[#00BFB3] font-bold rounded-full hover:bg-[#00BFB3] hover:text-black transition-all duration-300 text-lg"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               Agendar Demo
@@ -87,7 +199,7 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2
-              className="text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               Seus colaboradores já usam IA
@@ -120,9 +232,9 @@ export function LandingPage() {
             ].map((item, index) => (
               <div
                 key={index}
-                className="p-8 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl hover:border-[#00D9B4] transition-all duration-300"
+                className="p-8 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl hover:border-[#00BFB3] transition-all duration-300"
               >
-                <div className="text-[#00D9B4] mb-6">{item.icon}</div>
+                <div className="text-[#00BFB3] mb-6">{item.icon}</div>
                 <h3
                   className="text-2xl font-bold text-white mb-4"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -141,15 +253,17 @@ export function LandingPage() {
         </div>
       </section>
 
+      <PyramidSection />
+
       {/* Comece a Explorar */}
       <section className="py-24 px-6 bg-black">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2
-              className="text-5xl font-bold text-white mb-4"
+              className="text-3xl md:text-5xl font-bold text-white mb-4"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              Comece a Explorar
+              Conheça o Khon.ai
             </h2>
           </div>
 
@@ -213,10 +327,10 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2
-              className="text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
-              Melhores LLMs do mercado
+              O Khon.ai já vem com as melhores LLMs do mercado
             </h2>
             <p
               className="text-xl text-gray-400"
@@ -330,100 +444,12 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Segurança e Sistema - Camadas */}
-      <section className="py-24 px-6 bg-black relative overflow-hidden">
-        {/* Background glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#00D9B4] rounded-full blur-[200px] opacity-10" />
-
-        <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            {/* Left - Visual com Imagem de Camadas */}
-            <div className="relative flex items-center justify-center">
-              <div className="relative w-full max-w-md">
-                {/* Camadas empilhadas visualmente */}
-                <div className="space-y-3">
-                  <div className="w-full h-16 bg-gradient-to-r from-cyan-500 to-cyan-600 rounded-lg flex items-center justify-center shadow-xl">
-                    <span className="text-white font-bold text-sm" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                      Interface de Chat
-                    </span>
-                  </div>
-                  <div className="w-full h-16 bg-gradient-to-r from-emerald-500 to-emerald-600 rounded-lg flex items-center justify-center shadow-xl">
-                    <span className="text-white font-bold text-sm" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                      Governança & Segurança
-                    </span>
-                  </div>
-                  <div className="w-full h-16 bg-gradient-to-r from-blue-500 to-blue-600 rounded-lg flex items-center justify-center shadow-xl">
-                    <span className="text-white font-bold text-sm" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                      Orquestração Multi-LLM
-                    </span>
-                  </div>
-                  <div className="w-full h-16 bg-gradient-to-r from-purple-500 to-purple-600 rounded-lg flex items-center justify-center shadow-xl">
-                    <span className="text-white font-bold text-sm" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                      RAG & Conhecimento
-                    </span>
-                  </div>
-                  <div className="w-full h-16 bg-gradient-to-r from-pink-500 to-pink-600 rounded-lg flex items-center justify-center shadow-xl">
-                    <span className="text-white font-bold text-sm" style={{ fontFamily: "'Outfit', sans-serif" }}>
-                      APIs & Integrações
-                    </span>
-                  </div>
-                </div>
-
-                {/* Linhas conectoras */}
-                <div className="absolute -right-8 top-1/2 -translate-y-1/2 flex flex-col gap-8">
-                  {[0, 1, 2, 3, 4].map((i) => (
-                    <div key={i} className="w-8 h-0.5 bg-gradient-to-r from-[#00D9B4] to-transparent" />
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            {/* Right - Content */}
-            <div>
-              <h2
-                className="text-5xl font-bold text-white mb-6"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                Segurança e Sistema
-                <br />
-                <span className="text-[#00D9B4]">De camadas e resultados</span>
-              </h2>
-              <p
-                className="text-xl text-gray-400 mb-8 leading-relaxed"
-                style={{ fontFamily: "'DM Sans', sans-serif" }}
-              >
-                Arquitetura enterprise com múltiplas camadas de proteção.
-                Cada interação passa por validação, governança e auditoria antes de chegar ao usuário.
-              </p>
-              <ul className="space-y-4">
-                {[
-                  "PII Masking automático detecta e protege dados sensíveis",
-                  "Guardrails configuráveis por área e caso de uso",
-                  "Jailbreak detection bloqueia tentativas de manipulação",
-                  "Content moderation em tempo real",
-                  "Logs completos com rastreabilidade total"
-                ].map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-start gap-3 text-gray-300"
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
-                  >
-                    <CheckCircle2 className="w-5 h-5 text-[#00D9B4] flex-shrink-0 mt-1" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* Como o KHON.AI funciona */}
       <section className="py-24 px-6 bg-[#0A0A0A]">
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2
-              className="text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               Como o KHON.AI funciona
@@ -453,15 +479,15 @@ export function LandingPage() {
             ].map((step, index) => (
               <div
                 key={index}
-                className="relative p-8 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl hover:border-[#00D9B4] transition-all duration-300"
+                className="relative p-8 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl hover:border-[#00BFB3] transition-all duration-300"
               >
                 <div
-                  className="text-6xl font-bold text-[#00D9B4] opacity-20 absolute top-4 right-4"
+                  className="text-4xl md:text-6xl font-bold text-[#00BFB3] opacity-20 absolute top-4 right-4"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
                 >
                   {step.step}
                 </div>
-                <div className="text-[#00D9B4] mb-6">{step.icon}</div>
+                <div className="text-[#00BFB3] mb-6">{step.icon}</div>
                 <h3
                   className="text-2xl font-bold text-white mb-4"
                   style={{ fontFamily: "'Outfit', sans-serif" }}
@@ -485,7 +511,7 @@ export function LandingPage() {
         <div className="max-w-7xl mx-auto">
           <div className="text-center mb-16">
             <h2
-              className="text-5xl font-bold text-white mb-6"
+              className="text-3xl md:text-5xl font-bold text-white mb-6"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
               Uma plataforma que moderniza tudo
@@ -537,97 +563,44 @@ export function LandingPage() {
         </div>
       </section>
 
-      {/* Comparison Tables */}
+      {/* Business CTA */}
       <section className="py-24 px-6 bg-[#0A0A0A]">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <h2
-              className="text-5xl font-bold text-white mb-6"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              O futuro do uso negócios começa hoje
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* KHON.AI */}
-            <div className="p-8 bg-gradient-to-br from-cyan-900/20 to-cyan-950/20 border-2 border-[#00D9B4] rounded-2xl">
-              <h3
-                className="text-3xl font-bold text-[#00D9B4] mb-8 text-center"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                KHON.AI
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  "Dados seguros e privados",
-                  "Governança configurável",
-                  "Auditoria completa",
-                  "Controle de custos",
-                  "Multi-LLM",
-                  "RAG empresarial",
-                  "Compliance LGPD",
-                  "Suporte enterprise"
-                ].map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-center gap-3 text-white"
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
-                  >
-                    <Check className="w-5 h-5 text-[#00D9B4] flex-shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* IA Pública */}
-            <div className="p-8 bg-gradient-to-br from-gray-900 to-black border border-gray-800 rounded-2xl">
-              <h3
-                className="text-3xl font-bold text-gray-500 mb-8 text-center"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                IA Pública
-              </h3>
-              <ul className="space-y-4">
-                {[
-                  "Dados vazam para servidores públicos",
-                  "Sem governança",
-                  "Impossível auditar",
-                  "Custos invisíveis",
-                  "Vendor lock-in",
-                  "Sem dados internos",
-                  "Alto risco regulatório",
-                  "Suporte genérico"
-                ].map((item, index) => (
-                  <li
-                    key={index}
-                    className="flex items-center gap-3 text-gray-500"
-                    style={{ fontFamily: "'DM Sans', sans-serif" }}
-                  >
-                    <X className="w-5 h-5 text-red-500 flex-shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div className="max-w-5xl mx-auto text-center">
+          <h2
+            className="text-3xl md:text-5xl font-bold text-white mb-6"
+            style={{ fontFamily: "'Outfit', sans-serif" }}
+          >
+            O futuro do seu negócio começa hoje
+          </h2>
+          <p
+            className="text-xl text-gray-300 mb-10 leading-relaxed"
+            style={{ fontFamily: "'DM Sans', sans-serif" }}
+          >
+            Potencialize sua produtividade explorando o melhor de cada LLM com segurança absoluta. Garanta o controle total com auditoria por usuário, dados em rede privada e bloqueios personalizados, tudo isso reduzindo custos ao centralizar múltiplos modelos em uma única plataforma.
+          </p>
+          <a
+            href={CONTACT_MAILTO}
+            className="inline-flex items-center justify-center rounded-full border-2 border-[#00BFB3] px-10 py-5 text-lg font-bold text-[#00BFB3] transition-all duration-300 hover:bg-[#00BFB3] hover:text-black"
+            style={{ fontFamily: "'Outfit', sans-serif" }}
+          >
+            Tenho interesse
+          </a>
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="py-32 px-6 bg-gradient-to-br from-[#00D9B4] via-[#0A1628] to-black relative overflow-hidden">
+      <section className="py-32 px-6 bg-gradient-to-br from-[#00BFB3] via-[#0A1628] to-black relative overflow-hidden">
         {/* Radial glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#00D9B4] rounded-full blur-[150px] opacity-20" />
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-[#00BFB3] rounded-full blur-[150px] opacity-20" />
 
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <h2
-            className="text-6xl font-bold text-white mb-8"
+            className="text-4xl md:text-6xl font-bold text-white mb-8"
             style={{ fontFamily: "'Outfit', sans-serif" }}
           >
             Pronto para transformar
             <br />
-            <span className="text-[#00D9B4]">o uso de IA na sua empresa?</span>
+            <span className="text-[#00BFB3]">o uso de IA na sua empresa?</span>
           </h2>
 
           <p
@@ -639,17 +612,7 @@ export function LandingPage() {
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <a
-              href="https://portal.khon.ai"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group px-10 py-5 bg-white text-black font-bold rounded-full hover:bg-gray-100 transition-all duration-300 flex items-center gap-3 shadow-xl hover:shadow-2xl hover:scale-105 text-lg"
-              style={{ fontFamily: "'Outfit', sans-serif" }}
-            >
-              Começar Agora
-              <ExternalLink className="w-6 h-6" />
-            </a>
-            <a
-              href="mailto:produtos@overlabs.com?subject=Falar com Especialista - KHON.AI"
+              href={CONTACT_MAILTO}
               className="px-10 py-5 border-2 border-white text-white font-bold rounded-full hover:bg-white hover:text-black transition-all duration-300 text-lg"
               style={{ fontFamily: "'Outfit', sans-serif" }}
             >
@@ -660,11 +623,11 @@ export function LandingPage() {
           <div className="mt-16 flex items-center justify-center gap-2 text-gray-400">
             <Mail className="w-5 h-5" />
             <a
-              href="mailto:contato@overlabs.com.br"
+              href={CONTACT_MAILTO}
               className="text-gray-300 hover:text-white transition-colors"
               style={{ fontFamily: "'DM Sans', sans-serif" }}
             >
-              contato@overlabs.com.br
+              contato@overlabs.com
             </a>
           </div>
         </div>
@@ -672,135 +635,32 @@ export function LandingPage() {
 
       {/* Footer */}
       <footer className="py-16 px-6 bg-black border-t border-gray-900">
-        <div className="max-w-7xl mx-auto">
-          {/* Logo */}
+        <div className="max-w-4xl mx-auto">
           <div className="flex items-center justify-center mb-8">
             <img
-              src="../../imports/khon-logo.png"
+              src={logoKhon}
               alt="KHON.AI"
               className="h-16 w-auto"
             />
           </div>
 
-          {/* Description */}
           <p
-            className="text-center text-gray-500 mb-12 max-w-2xl mx-auto"
+            className="text-center text-gray-500 mb-10 max-w-2xl mx-auto"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
           >
             KHON.AI é uma solução desenvolvida pela <span className="text-gray-300 font-semibold">Overlabs</span> para uso corporativo de inteligência artificial com segurança e governança.
           </p>
 
-          {/* Links Grid */}
-          <div className="grid md:grid-cols-4 gap-8 mb-12">
-            <div>
-              <h4
-                className="text-white font-bold mb-4"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                Produto
-              </h4>
-              <ul className="space-y-2">
-                {["Funcionalidades", "Segurança", "Integrações", "Preços"].map((item, index) => (
-                  <li key={index}>
-                    <a
-                      href="#"
-                      className="text-gray-500 hover:text-[#00D9B4] transition-colors"
-                      style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4
-                className="text-white font-bold mb-4"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                Recursos
-              </h4>
-              <ul className="space-y-2">
-                {["Documentação", "API", "Blog", "Cases"].map((item, index) => (
-                  <li key={index}>
-                    <a
-                      href="#"
-                      className="text-gray-500 hover:text-[#00D9B4] transition-colors"
-                      style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4
-                className="text-white font-bold mb-4"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                Empresa
-              </h4>
-              <ul className="space-y-2">
-                {["Sobre", "Carreira", "Contato", "Parceiros"].map((item, index) => (
-                  <li key={index}>
-                    <a
-                      href="#"
-                      className="text-gray-500 hover:text-[#00D9B4] transition-colors"
-                      style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div>
-              <h4
-                className="text-white font-bold mb-4"
-                style={{ fontFamily: "'Outfit', sans-serif" }}
-              >
-                Legal
-              </h4>
-              <ul className="space-y-2">
-                {["Termos de Uso", "Privacidade", "Cookies", "LGPD"].map((item, index) => (
-                  <li key={index}>
-                    <a
-                      href="#"
-                      className="text-gray-500 hover:text-[#00D9B4] transition-colors"
-                      style={{ fontFamily: "'DM Sans', sans-serif" }}
-                    >
-                      {item}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-
-          {/* Social Links */}
-          <div className="flex items-center justify-center gap-6 mb-8 pb-8 border-b border-gray-900">
-            <a href="#" className="text-gray-500 hover:text-[#00D9B4] transition-colors">
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-              </svg>
-            </a>
-            <a href="#" className="text-gray-500 hover:text-[#00D9B4] transition-colors">
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-              </svg>
-            </a>
-            <a href="#" className="text-gray-500 hover:text-[#00D9B4] transition-colors">
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.446 1.394c-.14.18-.357.295-.6.295-.002 0-.003 0-.005 0l.213-3.054 5.56-5.022c.24-.213-.054-.334-.373-.121L7.773 13.98l-2.96-.924c-.64-.203-.658-.64.135-.954l11.566-4.458c.538-.196 1.006.128.832.953z"/>
-              </svg>
+          <div className="flex items-center justify-center mb-10 pb-10 border-b border-gray-900">
+            <a href="https://www.overlabs.com" target="_blank" rel="noreferrer" aria-label="Overlabs">
+              <img
+                src={logoOverlabs}
+                alt="Overlabs"
+                className="h-8 md:h-10 w-auto max-w-[220px]"
+              />
             </a>
           </div>
 
-          {/* Copyright */}
           <p
             className="text-center text-sm text-gray-600"
             style={{ fontFamily: "'DM Sans', sans-serif" }}
@@ -837,12 +697,12 @@ export function LandingPage() {
         }
 
         ::-webkit-scrollbar-thumb {
-          background: #00D9B4;
+          background: #00BFB3;
           border-radius: 5px;
         }
 
         ::-webkit-scrollbar-thumb:hover {
-          background: #00FFC8;
+          background: #31E6D8;
         }
       `}</style>
     </div>
